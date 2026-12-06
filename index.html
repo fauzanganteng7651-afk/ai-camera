@@ -447,6 +447,40 @@ function drawRain() {
 // Render kamera
 function render(timestamp) {
 
+function drawWatermark() {
+  const padding = Math.max(12, canvas.width * 0.02);
+  const fontSize = Math.max(16, canvas.width * 0.03);
+  const label = "By Jannzypedia.id";
+
+  ctx.save();
+  ctx.font = `bold ${fontSize}px Arial`;
+  ctx.textAlign = "right";
+  ctx.textBaseline = "bottom";
+
+  const textWidth = ctx.measureText(label).width;
+
+  ctx.fillStyle = "rgba(0,0,0,0.45)";
+  ctx.fillRect(
+    canvas.width - textWidth - padding * 2,
+    canvas.height - fontSize - padding * 2,
+    textWidth + padding * 2,
+    fontSize + padding * 2
+  );
+
+  ctx.shadowColor = "#00d9ff";
+  ctx.shadowBlur = 6;
+  ctx.fillStyle = "#ffffff";
+
+  ctx.fillText(
+    label,
+    canvas.width - padding,
+    canvas.height - padding
+  );
+
+  ctx.restore();
+}
+
+
   if (!running || video.readyState < 2) return;
 
   if (video.currentTime !== lastFrame) {
@@ -497,6 +531,7 @@ function render(timestamp) {
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     }
+  drawWatermark();
 
     const count = lastHandResult?.landmarks?.length || 0;
 
